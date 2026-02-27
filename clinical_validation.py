@@ -184,7 +184,7 @@ def plot_fig1_variant_counts(stacked_plot_df, plot_style="barplot", save_path=No
     return ax
 
 
-def generate_fig2_variant_counts(srwes_split_df, functional_dataset, phenotype_df, test_intervals=None, output_bucket=None):
+def generate_fig2_variant_counts(srwes_split_df, functional_dataset, phenotype_df, vat_df, test_intervals=None, output_bucket=None):
     """
     Generate variant counts for Figure 1 visualization based on Findlay dataset and AoU WGS data.
     
@@ -240,4 +240,7 @@ def generate_fig2_variant_counts(srwes_split_df, functional_dataset, phenotype_d
     death_data = pd.read_gbq(f'''SELECT distinct person_id, death_date, death_type_concept_id, cause_concept_id
                                 , primary_death_record, src_id
                                 FROM `{dataset}.aou_death` ''')
+
+    ## read in vat table
+    vat_ht = hl.read_table(vat_df)
     
